@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رحلة الكوتشينج</title>
+<meta name="claude:search" content="موقع عربي للكوتشينج وتطوير الذات. يتصفح الزائر الجلسات والبرامج والفعاليات، ويتدرب على مواقف ICF، ويرسل طلب حجز. تصميم هادئ بالأخضر الداكن مع لوحة إدارة.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&family=Readex+Pro:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#163033;--mut:#54696a;--teal:#12555a;--on:#fff;--sage:#a9c4b2;--gold:#c8973f;--line:#d3dfda;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f2022;--card:#172e30;--ink:#e8f0ed;--mut:#a5bab6;--teal:#8fcabd;--on:#0f2022;--sage:#3d6258;--line:#2b4745}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f2022;--card:#172e30;--ink:#e8f0ed;--mut:#a5bab6;--teal:#8fcabd;--on:#0f2022;--sage:#3d6258;--line:#2b4745}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3{font-family:"Readex Pro",Tahoma,sans-serif;line-height:1.45;margin:0 0 .4em}h1{font-size:clamp(2rem,5vw,3.3rem)}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+nav a{color:var(--mut);text-decoration:none}nav a[aria-current]{color:var(--teal);font-weight:500;border-bottom:2px solid var(--gold)}
+main{padding:36px 0 90px;min-height:70vh;animation:in .3s}@keyframes in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){main{animation:none}}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:end}
+.arch{display:flex;align-items:flex-end;gap:10px;height:260px}.arch i{flex:1;border-radius:99px 99px 0 0;background:var(--sage);height:45%}.arch i+i{height:70%;background:var(--teal)}.arch i+i+i{height:100%;background:var(--gold)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.arch{height:130px}}
+.btn{display:inline-block;background:var(--teal);color:var(--on);border:1px solid var(--teal);border-radius:8px;padding:8px 18px;font:500 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer;margin:4px 0 4px 8px}
+.alt{background:transparent;color:var(--teal)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;overflow-wrap:anywhere}
+.card p{margin:.3em 0 .8em;color:var(--mut);white-space:pre-line}
+input,select,textarea{width:100%;font:inherit;padding:8px 12px;margin:4px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+form{max-width:520px}
+.wa{position:fixed;left:18px;bottom:18px;padding-bottom:8px;margin-bottom:env(safe-area-inset-bottom,0px);background:#146c43;border-color:#146c43;color:#fff;border-radius:99px}
+</style></head><body>
+<div class="w"><nav id="nav"></nav><main id="app"></main><footer id="foot" class="card"></footer></div>
+<a class="btn wa" id="wa" target="_blank" rel="noopener">واتساب</a>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P={home:'الرئيسية',about:'من نحن',sessions:'الجلسات',programs:'البرامج',icf:'امتحان ICF',coaches:'الكوتشز',library:'المكتبة',events:'الفعاليات',reviews:'آراء المشاركين',book:'الحجز',admin:'الإدارة'};
+const T={programs:'program',coaches:'coach',library:'article',events:'event',reviews:'review'};
+const S=[['كوتشينج الحياة','وضوح في الأولويات وخطوات عملية نحو أهدافك.'],['كوتشينج العلاقات','تواصل أوعى وحدود أوضح في علاقاتك.'],['كوتشينج القيادة','تطوير حضورك القيادي وتأثيرك في فريقك.'],['الكوتشينج التنفيذي','مساحة للمديرين للتفكير في القرارات والتحديات.'],['المنتور كوتشينج','ملاحظات على ممارستك وفق كفاءات ICF.'],['الكوتشينج الجماعي','تعلّم وتقدّم مع مجموعة تشاركك الهدف.']];
+const D={program:[{title:'أساسيات الكوتشينج (مثال)',meta:'المدة: ٨ أسابيع، ٣٠ ساعة\nالمدرب: يحدد لاحقًا\nالشهادة: شهادة حضور',desc:'الهدف: ممارسة جلسة كوتشينج متكاملة.'}],
+coach:[{title:'اسم الكوتش (مثال)',meta:'التخصص: كوتشينج القيادة\nالمؤهلات والخبرة: تضاف من لوحة الإدارة',desc:''}],
+article:[{title:'ما الفرق بين الكوتشينج والاستشارة؟',meta:'',desc:'المستشار يقدم الرأي والحل، أما الكوتش فيساعدك بالأسئلة والإنصات على الوصول إلى حلّك.'},{title:'أداة GROW',meta:'',desc:'أربع محطات للجلسة: الهدف، الواقع، الخيارات، ثم الالتزام بخطوة.'}],
+event:[{title:'لقاء مجتمع الكوتشز (مثال)',meta:'التاريخ والوقت: يحددان لاحقًا\nالحضور: عبر الإنترنت',desc:''}],review:[]};
+const Q=[['يقول العميل: «لا أعرف ماذا أريد من هذه الجلسة». ما الأنسب؟',['أقترح عليه هدفًا','أسأله: ما الذي يشغلك أكثر هذه الأيام؟','أؤجل الجلسة'],1],['يصمت العميل طويلًا بعد سؤال عميق. ماذا تفعل؟',['أمنحه المساحة وأبقى حاضرًا','أطرح سؤالًا آخر فورًا','أجيب عنه'],0]];
+const WHATSAPP=''; // ضع رقمك هنا مع رمز الدولة
+if(!window.claude)delete P.admin;
+let db,uid,items=[],set={whatsapp:WHATSAPP},rows=[],edit=null,note='';
+const list=t=>{const a=items.filter(x=>x.type===t);return a.length?a:D[t]};
+const bookBtn=(v,l)=>`<button class="btn" data-book="${esc(v)}">${l}</button>`;
+const cards=t=>{const a=list(t);if(!a.length)return '<p>لا توجد آراء منشورة بعد. تظهر هنا تجارب المشاركين الحقيقية بعد إضافتها.</p>';
+return '<div class="grid">'+a.map(x=>`<article class="card"><h3>${esc(x.title)}</h3><p>${esc(x.meta)}</p><p>${esc(x.desc)}</p>${t==='program'?bookBtn(x.title,'سجّل'):t==='event'?bookBtn(x.title,'سجّل'):t==='coach'?bookBtn('جلسة مع '+x.title,'احجز جلسة'):''}</article>`).join('')+'</div>'};
+const field=(n,l,v='',x='required')=>`<label>${l}<input name="${n}" value="${esc(v)}" ${x}></label>`;
+let pick='';
+function view(p){const h=`<h2>${P[p]}</h2>`;
+if(p==='home')return `<div class="hero"><div><h1>اكتشف إمكانياتك… وطوّر رحلتك في الكوتشينج</h1><p>ندعم الأفراد في تحقيق أهدافهم، ونرافق الكوتشز في تطوير ممارستهم والاستعداد للاعتماد الدولي.</p><a class="btn" href="#book">احجز جلسة</a><a class="btn alt" href="#programs">اكتشف البرامج</a><button class="btn alt" data-book="الانضمام إلى مجتمع الكوتشز">انضم إلى مجتمع الكوتشز</button></div><div class="arch" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
+if(p==='about')return h+'<div class="grid">'+[['رؤيتنا','مجتمع عربي واعٍ ينمو بالكوتشينج.'],['رسالتنا','نشر ثقافة الكوتشينج ودعم النمو الشخصي والمهني.'],['أهدافنا','تمكين الأفراد، ورفع جودة ممارسة الكوتشز.']].map(a=>`<div class="card"><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('')+'</div>';
+if(p==='sessions')return h+'<div class="grid">'+S.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p>${bookBtn(s[0],'احجز')}</div>`).join('')+'</div>';
+if(p==='icf')return h+'<p>محاكاة للمواقف، ومراجعة للكفاءات، وتقييم للجلسات، وتطوير للاستماع والأسئلة وبناء الوعي.</p><div class="card"><h3>كفاءات ICF الثماني</h3><p>الممارسة الأخلاقية، عقلية الكوتشينج، الاتفاقيات، الثقة والأمان، الحضور، الإنصات الفعّال، إثارة الوعي، تيسير نمو العميل.</p></div><div class="grid">'+Q.map((q,i)=>`<div class="card"><h3>${q[0]}</h3>${q[1].map((o,j)=>`<button class="btn alt" data-q="${i}" data-a="${j}">${o}</button>`).join('')}<p role="status" id="r${i}"></p></div>`).join('')+'</div><p>أسئلة تدريبية من إعداد الموقع، وليست من اختبار ICF الرسمي.</p>'+bookBtn('التحضير لامتحان ICF','سجّل في برنامج التحضير');
+if(T[p])return h+cards(T[p]);
+if(p==='book'){const o=[...S.map(s=>s[0]),...list('program').map(x=>x.title),'التحضير لامتحان ICF'];if(pick&&!o.includes(pick))o.unshift(pick);
+return h+`<form id="bf">${field('name','الاسم')}${field('phone','رقم الواتساب','','required type="tel"')}${field('email','البريد الإلكتروني','','required type="email"')}<label>الخدمة أو البرنامج<select name="service">${o.map(x=>`<option ${x===pick?'selected':''}>${esc(x)}</option>`).join('')}</select></label>${field('time','الموعد المناسب','','required type="datetime-local"')}<button class="btn">أرسل طلب الحجز</button></form><p role="status" id="msg"></p>`}
+return h+`<p role="status">${esc(note)}</p><h3>طلبات الحجز</h3><div class="grid">${rows.map(r=>`<div class="card"><h3>${esc(r.name)}</h3><p>${esc([r.service,r.phone,r.email,r.time].join('\n'))}</p></div>`).join('')||'<p>لا توجد طلبات ظاهرة.</p>'}</div>
+<h3>${edit?'تعديل':'إضافة'} محتوى</h3><form id="cf"><label>النوع<select name="type">${Object.entries({program:'برنامج',coach:'كوتش',article:'مقال',event:'فعالية',review:'رأي مشارك'}).map(([k,v])=>`<option value="${k}" ${edit?.type===k?'selected':''}>${v}</option>`).join('')}</select></label>${field('title','العنوان أو الاسم',edit?.title)}<label>التفاصيل (المدة، المدرب، التاريخ…)<textarea name="meta">${esc(edit?.meta)}</textarea></label><label>الوصف<textarea name="desc">${esc(edit?.desc)}</textarea></label><button class="btn">حفظ</button></form>
+<div class="grid">${items.map(x=>`<div class="card"><h3>${esc(x.title)}</h3><button class="btn alt" data-edit="${x.id}">تعديل</button><button class="btn alt" data-del="${x.id}">حذف</button></div>`).join('')}</div>
+<h3>التواصل</h3><form id="sf">${field('whatsapp','رقم الواتساب مع رمز الدولة',set.whatsapp,'inputmode="numeric"')}${field('instagram','رابط إنستغرام',set.instagram,'type="url"')}${field('linkedin','رابط لينكدإن',set.linkedin,'type="url"')}<button class="btn">حفظ</button></form>`}
+const page=()=>P[location.hash.slice(1)]?location.hash.slice(1):'home';
+const waUrl=t=>'https://wa.me/'+String(set.whatsapp||'').replace(/\D/g,'')+(t?'?text='+encodeURIComponent(t):'');
+function render(){const p=page();$('#nav').innerHTML=Object.entries(P).map(([k,v])=>`<a href="#${k}" ${k===p?'aria-current="page"':''}>${v}</a>`).join('');$('#app').innerHTML=view(p);
+$('#wa').href=waUrl();$('#wa').hidden=!set.whatsapp;
+$('#foot').innerHTML=['instagram','linkedin'].filter(k=>String(set[k]).startsWith('https://')).map(k=>`<a class="btn alt" target="_blank" rel="noopener" href="${esc(set[k])}">${k}</a>`).join('')||'رحلة الكوتشينج'}
+async function loadRows(){if(!db)return;try{const s=await db.collection('bookings').get();rows=s.docs.flatMap(d=>d.data().list||[])}catch(e){rows=[];note='لوحة الإدارة متاحة للمشرفين فقط.'}if(page()==='admin')render()}
+onhashchange=()=>{edit=null;render();scrollTo(0,0);if(page()==='admin')loadRows()};
+document.onclick=async e=>{const d=e.target.dataset;
+if(d.book){pick=d.book;location.hash='book';if(page()==='book')render()}
+if(d.q)$('#r'+d.q).textContent=+d.a===Q[d.q][2]?'إجابة موفقة: تحترم دور العميل وحضور الكوتش.':'حاول مرة أخرى: أبقِ العميل صاحب الحل.';
+if(d.edit){edit=items.find(x=>x.id===d.edit);render();$('#cf').scrollIntoView()}
+if(d.del){if(e.target.textContent==='حذف'){e.target.textContent='اضغط للتأكيد';return}try{await db.doc('content/'+d.del).delete()}catch(x){note='تعذّر الحذف.';render()}}};
+document.onsubmit=async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
+if(f.id==='bf'){const m=$('#msg');let ok=false;
+if(db&&uid){try{const r=db.doc('bookings/'+uid),s=await r.get();await r.set({list:[...(s.exists?s.data().list:[]),v]});ok=true;f.reset()}catch(x){}}
+m.textContent=ok?'وصل طلبك، وسنتواصل معك لتأكيد الموعد.':'تعذّر حفظ الطلب هنا. ';
+if(!ok&&set.whatsapp){const a=document.createElement('a');a.className='btn';a.target='_blank';a.href=waUrl(`طلب حجز\n${v.name}\n${v.service}\n${v.time}\n${v.phone}\n${v.email}`);a.textContent='أرسله عبر واتساب';m.append(a)}return}
+try{if(!db)throw 0;if(f.id==='cf'){const id=edit?edit.id:'c'+Date.now();await db.doc('content/'+id).set(v);edit=null}else await db.doc('settings/main').set(v);note='تم الحفظ.'}catch(x){note='تعذّر الحفظ. التعديل للمشرفين فقط.'}render()};
+render();
+(async()=>{if(!window.claude)return;db=await claude.use('db');const u=await claude.use('user');if(u)uid=await u.id();if(!db)return;
+const redraw=()=>{if(!['book','admin','icf'].includes(page()))render()};
+db.collection('content').onSnapshot(s=>{items=s.docs.map(d=>({...d.data(),id:d.id}));if(page()==='admin'&&!edit)render();else redraw()},()=>{});
+db.doc('settings/main').onSnapshot(s=>{set=s.exists?s.data():{};redraw();$('#wa').href=waUrl();$('#wa').hidden=!set.whatsapp},()=>{});
+if(page()==='admin')loadRows()})();
+</script></body></html>
